@@ -9,11 +9,18 @@ import (
 
 // Config stores all configuration of the application
 type Config struct {
-	Environment string `mapstructure:"ENVIRONMENT"`
+	Application Application
 	Server      HTTPServerConfig
 	Database    DatabaseConfig
 	Redis       RedisConfig
 	Queue       QueueConfig
+}
+
+// Application stores the configuration for the application
+type Application struct {
+	Environment string `mapstructure:"APP_ENV"`
+	Version     string `mapstructure:"APP_VERSION"`
+	BuildDate   string `mapstructure:"APP_BUILD_DATE"`
 }
 
 // ServerConfig stores the configuration for the HTTP server
@@ -50,6 +57,11 @@ type QueueConfig struct {
 
 // setDefaultValues establece los valores por defecto para la configuración
 func setDefaultValues() {
+	// Application defaults
+	viper.SetDefault("APP_ENV", "development")
+	viper.SetDefault("APP_VERSION", "0.1.0")
+	viper.SetDefault("APP_BUILD_DATE", "unknown")
+
 	// Server defaults
 	viper.SetDefault("SERVER_PORT", "8080")
 	viper.SetDefault("SERVER_READ_TIMEOUT", 10*time.Second)
@@ -88,7 +100,11 @@ func LoadConfig(path string) (*Config, error) {
 	}
 
 	config := &Config{
-		Environment: viper.GetString("ENVIRONMENT"),
+		Application: Application{
+			Environment: viper.GetString("APP_ENV"),
+			Version:     viper.GetString("APP_VERSION"),
+			BuildDate:   viper.GetString("APP_BUILD_DATE"),
+		},
 		Server: HTTPServerConfig{
 			Port:            viper.GetString("SERVER_PORT"),
 			ReadTimeout:     viper.GetDuration("SERVER_READ_TIMEOUT"),

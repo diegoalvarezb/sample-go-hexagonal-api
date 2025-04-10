@@ -6,11 +6,10 @@ import (
 
 	"github.com/spf13/cobra"
 	"github.com/user/boilerplate-api-go/internal/core"
-	commands "github.com/user/boilerplate-api-go/internal/core/adapters/inbound/cli"
 )
 
-// StartCLI starts the CLI application
-func StartCLI() error {
+// RunCLIServer starts the CLI application
+func RunCLIServer() error {
 	// Create the root command
 	rootCmd := &cobra.Command{
 		Use:   "boilerplate-cli",
@@ -32,8 +31,7 @@ func StartCLI() error {
 
 	// Add commands with injected dependencies
 	rootCmd.AddCommand(
-		commands.NewVersionCommand(container.UserService),
-		// commands.NewSeedCommand(...), etc.
+		container.VersionCmd,
 	)
 
 	// Run the CLI

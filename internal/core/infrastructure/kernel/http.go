@@ -10,46 +10,38 @@ import (
 	"syscall"
 
 	"github.com/gin-gonic/gin"
-	"github.com/sirupsen/logrus"
 	"github.com/user/boilerplate-api-go/internal/core"
 	coreHttp "github.com/user/boilerplate-api-go/internal/core/adapters/inbound/http"
-	coreHandlers "github.com/user/boilerplate-api-go/internal/core/adapters/inbound/http/handlers"
 	"github.com/user/boilerplate-api-go/internal/core/infrastructure/config"
 )
 
 // HttpServer encapsulates an HTTP server based on Gin
 type HttpServer struct {
-	router      *gin.Engine
-	httpServer  *http.Server
-	httpConfig  *config.HTTPServerConfig
-	logger      *logrus.Logger
-	userHandler *coreHandlers.UserHandler
+	router     *gin.Engine
+	httpServer *http.Server
+	httpConfig *config.HTTPServerConfig
+	container  *core.Container
 }
 
 // NewHttpServer creates a new instance of the HTTP server
-func NewHttpServer(
-	logger *logrus.Logger,
-	appConfig *config.Config,
-	userHandler *coreHandlers.UserHandler,
-) *HttpServer {
+func NewHttpServer(container *core.Container) *HttpServer {
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()
 
 	server := &HttpServer{
-		router:      router,
-		httpConfig:  &appConfig.Server,
-		logger:      logger,
-		userHandler: userHandler,
+		router:     router,
+		httpConfig: &container.Config.Server,
+		container:  container,
 	}
 
 	server.SetupRoutes()
 
 	httpServer := &http.Server{
-		Addr:         fmt.Sprintf(":%s", appConfig.Server.Port),
+		Addr:         fmt.Sprintf(":%s", container.Config.Server.Port),
 		Handler:      router,
-		ReadTimeout:  appConfig.Server.ReadTimeout,
-		WriteTimeout: appConfig.Server.WriteTimeout,
-		IdleTimeout:  appConfig.Server.ShutdownTimeout,
+		ReadTimeout:  container.Config.Server.ReadTimeout,
+		WriteTimeout: container.Config.Server.WriteTimeout,
+		IdleTimeout:  container.Config.Server.ShutdownTimeout,
 	}
 
 	server.httpServer = httpServer
@@ -59,7 +51,7 @@ func NewHttpServer(
 
 // Start initiates the HTTP server
 func (s *HttpServer) Start() error {
-	s.logger.Infof("HTTP server started on port %s", s.httpConfig.Port)
+	s.container.Logger.Infof("HTTP server started on port %s", s.httpConfig.Port)
 
 	if err := s.httpServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return fmt.Errorf("error starting server: %w", err)
@@ -70,13 +62,13 @@ func (s *HttpServer) Start() error {
 
 // Shutdown stops the HTTP server in a controlled manner
 func (s *HttpServer) Shutdown(ctx context.Context) error {
-	s.logger.Info("Shutting down HTTP server...")
+	s.container.Logger.Infof("Shutting down HTTP server...")
 
 	if err := s.httpServer.Shutdown(ctx); err != nil {
 		return fmt.Errorf("error shutting down server: %w", err)
 	}
 
-	s.logger.Info("HTTP server shut down successfully")
+	s.container.Logger.Infof("HTTP server shut down successfully")
 
 	return nil
 }
@@ -84,7 +76,7 @@ func (s *HttpServer) Shutdown(ctx context.Context) error {
 func (s *HttpServer) SetupRoutes() {
 	routerConfig := &coreHttp.RouterConfig{
 		Router:      s.router,
-		UserHandler: s.userHandler,
+		UserHandler: s.container.UserHandler,
 	}
 
 	coreHttp.SetupRoutes(routerConfig)
@@ -99,13 +91,13 @@ func (s *HttpServer) Run() error {
 	// Start the server in a goroutine
 	go func() {
 		if err := s.Start(); err != nil {
-			s.logger.Errorf("Error starting server: %v", err)
+			s.container.Logger.Errorf("Error starting server: %v", err)
 		}
 	}()
 
 	// Block until we receive a signal
 	sig := <-sigChan
-	s.logger.Infof("Signal received: %s", sig)
+	s.container.Logger.Infof("Signal received: %s", sig)
 
 	// Create a context with a timeout for the shutdown
 	ctx, cancel := context.WithTimeout(context.Background(), s.httpConfig.ReadTimeout)
@@ -119,31 +111,22 @@ func (s *HttpServer) Run() error {
 	return nil
 }
 
-// StartHTTPServer initializes and runs the server with dependency injection
-func StartHTTPServer(logger *logrus.Logger) error {
+// RunHTTPServer initializes and runs the server with dependency injection
+func RunHTTPServer() error {
 	// Get the current working directory
 	wd, err := os.Getwd()
 	if err != nil {
 		return fmt.Errorf("error getting working directory: %w", err)
 	}
 
-	// Load configuration
-	appConfig, err := config.LoadConfig(wd)
-	if err != nil {
-		return fmt.Errorf("error loading configuration: %w", err)
-	}
-
+	// Initialize dependencies
 	container, err := core.InitializeContainer(wd)
 	if err != nil {
 		return fmt.Errorf("error initializing dependencies: %w", err)
 	}
 
 	// Create server pasando la configuración completa
-	server := NewHttpServer(
-		logger,
-		appConfig,
-		container.UserHandler,
-	)
+	server := NewHttpServer(container)
 
 	// Run server
 	return server.Run()

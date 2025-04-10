@@ -8,8 +8,8 @@ import (
 )
 
 func main() {
-	if err := kernel.StartCLI(); err != nil {
-		fmt.Println(err)
+	if err := kernel.RunCLIServer(); err != nil {
+		fmt.Println("Error running CLI server:", err)
 		os.Exit(1)
 	}
 }

@@ -5,33 +5,23 @@ import (
 	"runtime"
 
 	"github.com/spf13/cobra"
-	"github.com/user/boilerplate-api-go/internal/core/application/ports/inbound"
+	"github.com/user/boilerplate-api-go/internal/core/infrastructure/config"
 )
 
-// BuildInfo contiene información de la compilación
-var BuildInfo = struct {
-	Version   string
-	GitCommit string
-	BuildDate string
-	GoVersion string
-}{
-	Version:   "0.1.0",
-	GitCommit: "development",
-	BuildDate: "unknown",
-	GoVersion: runtime.Version(),
-}
-
 // NewVersionCommand crea un nuevo comando para mostrar la versión
-func NewVersionCommand(userService inbound.UserService) *cobra.Command {
+func NewVersionCommand(appConfig *config.Config) *cobra.Command {
+	version := appConfig.Application.Version
+	buildDate := appConfig.Application.BuildDate
+	goVersion := runtime.Version()
+
 	versionCmd := &cobra.Command{
 		Use:   "version",
-		Short: "Show the CLI version information",
-		Long:  `Display version information about the CLI.`,
+		Short: "Show the application version information",
+		Long:  `Display version information about the application.`,
 		Run: func(cmd *cobra.Command, args []string) {
-			fmt.Printf("Version:    %s\n", BuildInfo.Version)
-			fmt.Printf("Git commit: %s\n", BuildInfo.GitCommit)
-			fmt.Printf("Built:      %s\n", BuildInfo.BuildDate)
-			fmt.Printf("Go version: %s\n", BuildInfo.GoVersion)
+			fmt.Printf("Version:    %s\n", version)
+			fmt.Printf("Built:      %s\n", buildDate)
+			fmt.Printf("Go version: %s\n", goVersion)
 		},
 	}
 

@@ -8,8 +8,11 @@ import (
 	"github.com/user/boilerplate-api-go/internal/core/infrastructure/config"
 )
 
-// NewVersionCommand crea un nuevo comando para mostrar la versión
-func NewVersionCommand(appConfig *config.Config) *cobra.Command {
+// VersionCommand is a named type for the version command
+type VersionCommand *cobra.Command
+
+// NewVersionCommand creates a new command to show the application version
+func NewVersionCommand(appConfig *config.Config) VersionCommand {
 	version := appConfig.Application.Version
 	buildDate := appConfig.Application.BuildDate
 	goVersion := runtime.Version()

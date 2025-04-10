@@ -3,22 +3,23 @@ root = "."
 tmp_dir = "tmp"
 
 [build]
-cmd = "go build -o tmp/main ./cmd/http"
-bin = "tmp/main"
+cmd = "go build -o tmp/http ./cmd/http"
+bin = "tmp/http"
+full_bin = "./tmp/http"
 include_ext = ["go", "tpl", "tmpl", "html"]
 exclude_dir = ["assets", "tmp", "vendor", ".git", "node_modules", "bin", "coverage"]
 include_dir = ["cmd/http", "internal"]
 exclude_file = []
-log = "air.log"
 poll = true
 poll_interval = 500
-delay = 500
+delay = 1000
 stop_on_error = true
-send_interrupt = false
-kill_delay = 500
+send_interrupt = true
+kill_delay = 1000
 
 [log]
 time = true
+log = "air-http.log"
 
 [color]
 main = "magenta"

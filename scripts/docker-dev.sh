@@ -49,13 +49,22 @@ fi
 # Command handling
 case "$1" in
   start)
-    shift
-    echo -e "${YELLOW}Starting containers...${NC}"
-    $DOCKER_COMPOSE -f $COMPOSE_FILE up $@
+    if [ -z "$2" ]; then
+      echo -e "${YELLOW}Starting all containers...${NC}"
+      $DOCKER_COMPOSE -f $COMPOSE_FILE up
+    else
+      echo -e "${YELLOW}Starting service: $2...${NC}"
+      $DOCKER_COMPOSE -f $COMPOSE_FILE start $2
+    fi
     ;;
   stop)
-    echo -e "${YELLOW}Stopping containers...${NC}"
-    $DOCKER_COMPOSE -f $COMPOSE_FILE down
+    if [ -z "$2" ]; then
+      echo -e "${YELLOW}Stopping all containers...${NC}"
+      $DOCKER_COMPOSE -f $COMPOSE_FILE down
+    else
+      echo -e "${YELLOW}Stopping service: $2...${NC}"
+      $DOCKER_COMPOSE -f $COMPOSE_FILE stop $2
+    fi
     ;;
   restart)
     echo -e "${YELLOW}Restarting containers...${NC}"
@@ -85,7 +94,7 @@ case "$1" in
     fi
 
     echo -e "${YELLOW}Running CLI command: $@${NC}"
-    docker exec -it $CONTAINER_ID /app/bin/cli $@
+    docker exec -it $CONTAINER_ID /app/tmp/cli $@
     ;;
   *)
     echo -e "${RED}Unknown command: $1${NC}"

@@ -9,8 +9,8 @@ services:
       - "8080:8080"
     volumes:
       - ./:/app
-      - go-modules:/go/pkg/mod
-      - tmp-data:/app/tmp
+      - go_modules:/go/pkg/mod
+      - tmp_data:/app/tmp
     env_file:
       - app.env
     depends_on:
@@ -82,6 +82,6 @@ networks:
 volumes:
   postgres_data:
   redis_data:
-  go-modules:
-  tmp-data:
+  go_modules:
+  tmp_data:
   pgadmin_data:

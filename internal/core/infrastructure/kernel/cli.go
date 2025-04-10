@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core"
 	"github.com/spf13/cobra"
-	"github.com/user/boilerplate-api-go/internal/core"
 )
 
 // RunCLIServer starts the CLI application

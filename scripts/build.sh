@@ -13,7 +13,7 @@ VERSION=$(git describe --tags --always --dirty 2>/dev/null || echo "0.1.0")
 COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo "development")
 BUILD_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 GO_VERSION=$(go version | awk '{print $3}')
-LDFLAGS="-X github.com/user/boilerplate-api-go/internal/core/adapters/inbound/cli.BuildInfo.Version=${VERSION} -X github.com/user/boilerplate-api-go/internal/core/adapters/inbound/cli.BuildInfo.GitCommit=${COMMIT} -X github.com/user/boilerplate-api-go/internal/core/adapters/inbound/cli.BuildInfo.BuildDate=${BUILD_DATE} -X github.com/user/boilerplate-api-go/internal/core/adapters/inbound/cli.BuildInfo.GoVersion=${GO_VERSION}"
+LDFLAGS="-X bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/cli.BuildInfo.Version=${VERSION} -X bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/cli.BuildInfo.GitCommit=${COMMIT} -X bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/cli.BuildInfo.BuildDate=${BUILD_DATE} -X bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/cli.BuildInfo.GoVersion=${GO_VERSION}"
 
 # Create bin directory if it doesn't exist
 mkdir -p bin

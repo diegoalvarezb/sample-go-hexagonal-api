@@ -5,19 +5,19 @@
 package core
 
 import (
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/cli"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/http/handlers"
+	repositories "bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/outbound/db"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/ports/inbound"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/usecases"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/ports"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/cache"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/config"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/database"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/logger"
 	"github.com/go-redis/redis/v8"
 	"github.com/google/wire"
 	"github.com/jmoiron/sqlx"
-	"github.com/user/boilerplate-api-go/internal/core/adapters/inbound/cli"
-	"github.com/user/boilerplate-api-go/internal/core/adapters/inbound/http/handlers"
-	repositories "github.com/user/boilerplate-api-go/internal/core/adapters/outbound/db"
-	"github.com/user/boilerplate-api-go/internal/core/application/ports/inbound"
-	"github.com/user/boilerplate-api-go/internal/core/application/usecases"
-	"github.com/user/boilerplate-api-go/internal/core/domain/ports"
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/cache"
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/config"
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/database"
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/logger"
 )
 
 // Container contains all the dependencies needed for the API

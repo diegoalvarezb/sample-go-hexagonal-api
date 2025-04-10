@@ -9,10 +9,10 @@ import (
 	"os/signal"
 	"syscall"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core"
+	coreHttp "bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/http"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/config"
 	"github.com/gin-gonic/gin"
-	"github.com/user/boilerplate-api-go/internal/core"
-	coreHttp "github.com/user/boilerplate-api-go/internal/core/adapters/inbound/http"
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/config"
 )
 
 // HttpServer encapsulates an HTTP server based on Gin

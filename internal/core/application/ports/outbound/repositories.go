@@ -3,8 +3,8 @@ package outbound
 import (
 	"context"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/entities"
 	"github.com/google/uuid"
-	"github.com/user/boilerplate-api-go/internal/core/domain/entities"
 )
 
 // UserRepository define la interfaz para operaciones de persistencia de usuarios

@@ -4,11 +4,11 @@ import (
 	"net/http"
 	"strconv"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/dtos"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/ports/inbound"
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"
 	"github.com/google/uuid"
-	"github.com/user/boilerplate-api-go/internal/core/application/dtos"
-	"github.com/user/boilerplate-api-go/internal/core/application/ports/inbound"
 )
 
 // UserHandler maneja las peticiones HTTP relacionadas con usuarios

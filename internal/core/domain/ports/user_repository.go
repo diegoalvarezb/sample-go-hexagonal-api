@@ -3,8 +3,8 @@ package ports
 import (
 	"context"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/entities"
 	"github.com/google/uuid"
-	"github.com/user/boilerplate-api-go/internal/core/domain/entities"
 )
 
 // UserRepository defines the interface for user persistence operations

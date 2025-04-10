@@ -1,4 +1,4 @@
-module github.com/user/boilerplate-api-go
+module bitbucket.org/diegoalvarezb/boilerplate-api-go
 
 go 1.24.2
 

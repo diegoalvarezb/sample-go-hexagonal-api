@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"time"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/http/handlers"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/http/middleware"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"github.com/user/boilerplate-api-go/internal/core/adapters/inbound/http/handlers"
-	"github.com/user/boilerplate-api-go/internal/core/adapters/inbound/http/middleware"
 )
 
 // RouterConfig contiene todas las dependencias necesarias para configurar las rutas

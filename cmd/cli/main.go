@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/kernel"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/kernel"
 )
 
 func main() {

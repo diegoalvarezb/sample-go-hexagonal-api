@@ -6,10 +6,10 @@ import (
 	"errors"
 	"fmt"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/ports/outbound"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/entities"
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/user/boilerplate-api-go/internal/core/application/ports/outbound"
-	"github.com/user/boilerplate-api-go/internal/core/domain/entities"
 )
 
 var _ outbound.UserRepository = (*PostgresUserRepository)(nil)

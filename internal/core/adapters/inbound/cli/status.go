@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"time"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/config"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/logger"
 	"github.com/go-redis/redis/v8"
 	"github.com/jmoiron/sqlx"
 	"github.com/spf13/cobra"
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/config"
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/logger"
 )
 
 // StatusCommand is a named type for the status command

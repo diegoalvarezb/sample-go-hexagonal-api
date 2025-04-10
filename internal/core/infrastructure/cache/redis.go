@@ -3,8 +3,8 @@ package cache
 import (
 	"fmt"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/config"
 	"github.com/go-redis/redis/v8"
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/config"
 )
 
 // NewRedisClient creates a new Redis client

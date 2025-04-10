@@ -60,7 +60,7 @@ This project is a boilerplate for a REST API implemented in Go, following the pr
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/user/boilerplate-api-go.git
+git clone https://bitbucket.org/diegoalvarezb/boilerplate-api-go.git
 cd boilerplate-api-go
 ```
 
@@ -146,7 +146,7 @@ This means you can work on both the HTTP API and CLI simultaneously with code ch
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/user/boilerplate-api-go.git
+git clone https://bitbucket.org/diegoalvarezb/boilerplate-api-go.git
 cd boilerplate-api-go
 ```
 

@@ -3,9 +3,9 @@ package database
 import (
 	"fmt"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/config"
 	"github.com/jmoiron/sqlx"
 	_ "github.com/lib/pq" // PostgreSQL driver
-	"github.com/user/boilerplate-api-go/internal/core/infrastructure/config"
 )
 
 // NewPostgresClient creates a new PostgreSQL client

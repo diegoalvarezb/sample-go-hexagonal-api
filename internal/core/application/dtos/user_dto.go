@@ -3,8 +3,8 @@ package dtos
 import (
 	"time"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/entities"
 	"github.com/google/uuid"
-	"github.com/user/boilerplate-api-go/internal/core/domain/entities"
 )
 
 // UserResponse represents user data for API responses

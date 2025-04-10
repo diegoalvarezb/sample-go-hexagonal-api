@@ -3,8 +3,8 @@ package inbound
 import (
 	"context"
 
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/dtos"
 	"github.com/google/uuid"
-	"github.com/user/boilerplate-api-go/internal/core/application/dtos"
 )
 
 // UserService define la interfaz para servicios de usuario desde el exterior hacia la aplicación

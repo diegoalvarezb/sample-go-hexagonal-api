@@ -24,7 +24,7 @@ type StatusCheckResult struct {
 }
 
 // NewStatusCommand creates a new command to check services status
-func NewStatusCommand(cfg *config.Config, db *sqlx.DB, redisClient *redis.Client, logger logger.Logger) StatusCommand {
+func NewStatusCommand(cfg *config.Config, db *sqlx.DB, redis *redis.Client, logger logger.Logger) StatusCommand {
 	statusCmd := &cobra.Command{
 		Use:   "status",
 		Short: "Check status of internal services",
@@ -39,7 +39,7 @@ func NewStatusCommand(cfg *config.Config, db *sqlx.DB, redisClient *redis.Client
 			results = append(results, dbResult)
 
 			// Check Redis
-			redisResult := checkRedis(redisClient)
+			redisResult := checkRedis(redis)
 			results = append(results, redisResult)
 
 			// Check logs (directory and permissions)

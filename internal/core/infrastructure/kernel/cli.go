@@ -31,8 +31,8 @@ func RunCLIServer() error {
 
 	// Add commands with injected dependencies
 	rootCmd.AddCommand(
-		container.VersionCmd,
-		container.StatusCmd,
+		container.CliVersionCommand,
+		container.CliStatusCommand,
 	)
 
 	// Run the CLI

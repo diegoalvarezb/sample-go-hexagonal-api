@@ -1,99 +1,228 @@
-# Boilerplate API con Go
+# Go API Boilerplate
 
-Este proyecto es un boilerplate para una API REST implementada en Go, siguiendo los principios de Arquitectura Limpia y Domain-Driven Design (DDD).
+This project is a boilerplate for a REST API implemented in Go, following the principles of Clean Architecture and Domain-Driven Design (DDD).
 
-## Características
+## Features
 
-- **Arquitectura Limpia con DDD**: Separación clara de responsabilidades en capas (dominio, aplicación, adaptadores, infraestructura)
-- **Alto rendimiento**: Diseñado para máxima eficiencia y escalabilidad
-- **PostgreSQL**: Soporte para base de datos relacional PostgreSQL
-- **Redis**: Implementación de cache y gestión de tokens
-- **Middleware**: Incluye rate limiting, autenticación mediante JWT
-- **Tareas asíncronas**: Sistema de colas con Asynq para procesamiento en background
-- **Inyección de dependencias**: Gestión y organización de dependencias
-- **Trazabilidad**: Logging estructurado y gestión de errores
+- **Clean Architecture with DDD**: Clear separation of responsibilities in layers (domain, application, adapters, infrastructure)
+- **High Performance**: Designed for maximum efficiency and scalability
+- **PostgreSQL**: Support for PostgreSQL relational database
+- **Redis**: Cache implementation and token management
+- **Middleware**: Includes rate limiting, JWT authentication
+- **Asynchronous Tasks**: Queue system with Asynq for background processing
+- **Dependency Injection**: Dependency management and organization
+- **Traceability**: Structured logging and error handling
 
-## Estructura del proyecto
+## Project Structure
 
 ```
 .
-├── cmd                  # Puntos de entrada de la aplicación
-│   └── api              # Comando principal para iniciar la API
-├── internal             # Código privado de la aplicación
-│   ├── domain           # Capa de dominio (reglas de negocio)
-│   │   ├── entities     # Entidades de dominio
-│   │   ├── repositories # Interfaces de repositorios
-│   │   ├── services     # Servicios de dominio
-│   │   └── valueobjects # Objetos de valor
-│   ├── application      # Capa de aplicación (casos de uso)
-│   │   ├── dtos         # Objetos de transferencia de datos
-│   │   ├── ports        # Puertos de la aplicación
-│   │   └── usecases     # Casos de uso
-│   ├── adapters         # Adaptadores para interfaces externas
-│   │   ├── controllers  # Controladores HTTP
-│   │   ├── middleware   # Middleware HTTP
-│   │   ├── presenters   # Presentadores
-│   │   └── repositories # Implementaciones de repositorios
-│   └── infrastructure   # Capa de infraestructura
-│       ├── cache        # Implementación de cache (Redis)
-│       ├── config       # Configuración de la aplicación
-│       ├── database     # Conexión a base de datos
-│       ├── di           # Inyección de dependencias
-│       ├── queue        # Sistema de colas
-│       └── server       # Servidor HTTP
-├── migrations           # Migraciones de base de datos
-├── pkg                  # Bibliotecas públicas
-└── scripts              # Scripts de utilidad
+├── cmd                  # Application entry points
+│   ├── http             # HTTP/REST API server
+│   └── cli              # Command-line interface
+├── internal             # Private application code
+│   └── core             # Application core
+│       ├── domain       # Domain layer (business rules)
+│       │   ├── entities # Domain entities
+│       │   ├── ports    # Domain ports (interfaces)
+│       │   └── services # Domain services
+│       ├── application  # Application layer (use cases)
+│       │   ├── dtos     # Data transfer objects
+│       │   ├── ports    # Application ports (interfaces)
+│       │   └── usecases # Use cases
+│       ├── adapters     # Adapters for external interfaces
+│       │   ├── inbound  # Inbound adapters (HTTP, CLI)
+│       │   └── outbound # Outbound adapters (DB, cache, etc.)
+│       └── infrastructure # Infrastructure layer
+│           ├── cache    # Cache implementation (Redis)
+│           ├── config   # Application configuration
+│           ├── database # Database connection
+│           ├── kernel   # System kernel (HTTP/CLI setup)
+│           └── logger   # Logging system
+├── migrations           # Database migrations
+├── scripts              # Utility scripts for development
+└── .air.toml            # Configuration for hot-reload
 ```
 
-## Requisitos
+## Requirements
 
-- Go 1.20 o superior
+- Go 1.20 or higher
 - PostgreSQL
 - Redis
+- Development tools (optional):
+  - [Air](https://github.com/air-verse/air) (for hot-reload)
+  - [golangci-lint](https://golangci-lint.run/) (for linting)
+  - [Wire](https://github.com/google/wire) (for dependency injection)
 
-## Configuración
+## Installation
 
-1. Copia el archivo `app.env.example` a `app.env` y configura las variables de entorno:
+1. Clone the repository:
+
+```bash
+git clone https://github.com/user/boilerplate-api-go.git
+cd boilerplate-api-go
+```
+
+2. Install dependencies:
+
+```bash
+go mod download
+```
+
+3. Copy the `app.env.example` file to `app.env` and configure environment variables:
 
 ```bash
 cp app.env.example app.env
 ```
 
-2. Edita el archivo `app.env` con tus configuraciones
+## Development
 
-## Ejecución
+### Development Mode with Hot Reload
 
-Para iniciar la aplicación:
-
-```bash
-go run cmd/api/main.go
-```
-
-## Migraciones
-
-Para aplicar las migraciones de la base de datos:
+To start the application in development mode with automatic reload:
 
 ```bash
-# Instalar migrate
-go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+# HTTP server only
+./scripts/dev.sh http
 
-# Aplicar migraciones
-migrate -path migrations -database "postgresql://user:password@localhost:5432/dbname?sslmode=disable" up
+# CLI only
+./scripts/dev.sh cli
+
+# Both components
+./scripts/dev.sh all
 ```
 
-## Desarrollo
+### Building
 
-### Añadir nuevas entidades
+To build the application:
 
-1. Crea la entidad en `internal/domain/entities`
-2. Define la interfaz del repositorio en `internal/domain/repositories`
-3. Implementa el repositorio en `internal/adapters/repositories`
-4. Crea los DTOs en `internal/application/dtos`
-5. Define los casos de uso en `internal/application/usecases`
-6. Implementa el controlador en `internal/adapters/controllers`
-7. Registra las rutas en `internal/infrastructure/server/routes.go`
+```bash
+./scripts/build.sh
+```
 
-## Licencia
+This will generate binaries in the `bin/` directory:
+- `bin/http`: HTTP/API server
+- `bin/cli`: Command-line interface
+
+### Testing
+
+To run tests:
+
+```bash
+# Run all tests
+./scripts/test.sh
+
+# Run tests for a specific package
+./scripts/test.sh ./internal/core/domain/...
+```
+
+This script:
+- Runs tests with race condition detection
+- Generates a coverage report
+- Runs golangci-lint for static analysis
+
+### Development Environment with Docker
+
+The project includes scripts to manage Docker containers:
+
+```bash
+# Start development environment (PostgreSQL and Redis)
+./scripts/docker-compose.sh up
+
+# Stop containers
+./scripts/docker-compose.sh down
+
+# View container status
+./scripts/docker-compose.sh ps
+
+# View logs
+./scripts/docker-compose.sh logs
+```
+
+### Database Migrations
+
+To manage database migrations:
+
+```bash
+# Create a new migration
+./scripts/migrations.sh create migration_name
+
+# Apply all pending migrations
+./scripts/migrations.sh up
+
+# Revert the last migration
+./scripts/migrations.sh down
+
+# Check migrations status
+./scripts/migrations.sh status
+```
+
+## Running
+
+### HTTP Server
+
+To start the HTTP server:
+
+```bash
+# Using go run
+go run cmd/http/main.go
+
+# Using the compiled binary
+./bin/http
+```
+
+### CLI
+
+The CLI provides commands to interact with the application:
+
+```bash
+# View version
+./bin/cli version
+
+# Check services status (DB, Redis, logs)
+./bin/cli status
+```
+
+## Architecture
+
+The project follows the principles of Clean Architecture and Domain-Driven Design:
+
+1. **Domain Layer**: Contains business entities and domain rules.
+2. **Application Layer**: Implements application use cases.
+3. **Adapters Layer**: Converts data between the application layer and external services.
+4. **Infrastructure Layer**: Provides concrete implementations and configuration.
+
+### Dependency Injection
+
+The project uses [Wire](https://github.com/google/wire) for dependency injection. To regenerate Wire files after changes:
+
+```bash
+cd internal/core && go run github.com/google/wire/cmd/wire
+```
+
+## Adding New Features
+
+### Adding a New CLI Command
+
+1. Create a new file in `internal/core/adapters/inbound/cli/`
+2. Implement the command using Cobra
+3. Register the command in `internal/core/wire.go`
+4. Regenerate wire_gen.go
+
+### Adding a New HTTP Endpoint
+
+1. Create the controller in `internal/core/adapters/inbound/http/handlers/`
+2. Register the route in `internal/core/adapters/inbound/http/router.go`
+3. Implement the use case in `internal/core/application/usecases/`
+
+### Adding a New Entity
+
+1. Define the entity in `internal/core/domain/entities/`
+2. Define the repository interface in `internal/core/domain/ports/`
+3. Implement the repository in `internal/core/adapters/outbound/db/`
+4. Create DTOs in `internal/core/application/dtos/`
+5. Implement use cases in `internal/core/application/usecases/`
+
+## License
 
 MIT

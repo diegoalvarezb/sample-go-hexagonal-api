@@ -23,10 +23,10 @@ import (
 // Container contains all the dependencies needed for the API
 type Container struct {
 	// Configuration
-	Config      *config.Config
-	Logger      logger.Logger
-	DB          *sqlx.DB
-	RedisClient *redis.Client
+	Config *config.Config
+	Logger logger.Logger
+	DB     *sqlx.DB
+	Redis  *redis.Client
 
 	// Repositories
 	UserRepository ports.UserRepository
@@ -38,8 +38,8 @@ type Container struct {
 	UserHandler *handlers.UserHandler
 
 	// Commands
-	VersionCmd cli.VersionCommand
-	StatusCmd  cli.StatusCommand
+	CliVersionCommand cli.VersionCommand
+	CliStatusCommand  cli.StatusCommand
 }
 
 // Configuration and infrastructure

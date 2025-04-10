@@ -19,8 +19,6 @@ type Config struct {
 // Application stores the configuration for the application
 type Application struct {
 	Environment string `mapstructure:"APP_ENV"`
-	Version     string `mapstructure:"APP_VERSION"`
-	BuildDate   string `mapstructure:"APP_BUILD_DATE"`
 }
 
 // ServerConfig stores the configuration for the HTTP server
@@ -58,9 +56,7 @@ type QueueConfig struct {
 // setDefaultValues establece los valores por defecto para la configuración
 func setDefaultValues() {
 	// Application defaults
-	viper.SetDefault("APP_ENV", "development")
-	viper.SetDefault("APP_VERSION", "0.1.0")
-	viper.SetDefault("APP_BUILD_DATE", "unknown")
+	viper.SetDefault("ENVIRONMENT", "development")
 
 	// Server defaults
 	viper.SetDefault("SERVER_PORT", "8080")
@@ -101,9 +97,7 @@ func LoadConfig(path string) (*Config, error) {
 
 	config := &Config{
 		Application: Application{
-			Environment: viper.GetString("APP_ENV"),
-			Version:     viper.GetString("APP_VERSION"),
-			BuildDate:   viper.GetString("APP_BUILD_DATE"),
+			Environment: viper.GetString("ENVIRONMENT"),
 		},
 		Server: HTTPServerConfig{
 			Port:            viper.GetString("SERVER_PORT"),

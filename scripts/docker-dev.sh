@@ -63,7 +63,7 @@ case "$1" in
     ;;
   rebuild)
     echo -e "${YELLOW}Rebuilding containers...${NC}"
-    $DOCKER_COMPOSE -f $COMPOSE_FILE up -d --build
+    $DOCKER_COMPOSE -f $COMPOSE_FILE up --build
     ;;
   logs)
     if [ -z "$2" ]; then

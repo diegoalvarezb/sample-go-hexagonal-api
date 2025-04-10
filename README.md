@@ -159,9 +159,6 @@ cp app.env.example app.env
 ```bash
 # Using the helper script (recommended)
 ./scripts/docker-dev.sh start
-
-# Or directly with docker compose
-docker compose up
 ```
 
 4. Your application is now running at http://localhost:8080 with hot-reload enabled!

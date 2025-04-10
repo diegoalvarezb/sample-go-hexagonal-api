@@ -1,0 +1,70 @@
+services:
+  # API with CLI and HTTP Hot-Reload
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: boilerplate_app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/app
+      - go-modules:/go/pkg/mod
+      - tmp-data:/app/tmp
+    env_file:
+      - app.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - boilerplate-network
+    restart: unless-stopped
+    tty: true
+
+  # PostgreSQL database
+  postgres:
+    image: postgres:15-alpine
+    container_name: boilerplate_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: boilerplate
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - boilerplate-network
+
+  # Redis for cache
+  redis:
+    image: redis:7-alpine
+    container_name: boilerplate_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - boilerplate-network
+
+networks:
+  boilerplate-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  go-modules:
+  tmp-data:

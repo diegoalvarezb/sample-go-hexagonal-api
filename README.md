@@ -53,6 +53,7 @@ This project is a boilerplate for a REST API implemented in Go, following the pr
   - [Air](https://github.com/air-verse/air) (for hot-reload)
   - [golangci-lint](https://golangci-lint.run/) (for linting)
   - [Wire](https://github.com/google/wire) (for dependency injection)
+  - [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/) (for containerization)
 
 ## Installation
 
@@ -123,21 +124,86 @@ This script:
 
 ### Development Environment with Docker
 
-The project includes scripts to manage Docker containers:
+This project uses Docker and Air for a smooth development experience with hot-reload capabilities. Any code changes you make will automatically rebuild and restart the application.
+
+#### Prerequisites
+
+- [Docker](https://www.docker.com/products/docker-desktop/) and Docker Compose
+- Docker Desktop must be running
+
+> **Note on Go versions**: This project requires Go 1.21 or higher. The Docker configuration uses Go 1.24, which is specified in the Dockerfile. If you're developing locally without Docker, make sure your Go version is compatible with what's specified in go.mod.
+
+#### Hot-Reload Features
+
+The Docker development environment includes hot-reload for both components:
+
+- **HTTP Server**: Changes to HTTP server code will automatically rebuild and restart the server
+- **CLI Tool**: Changes to CLI code will automatically rebuild the CLI binary
+
+This means you can work on both the HTTP API and CLI simultaneously with code changes reflected immediately.
+
+#### Getting Started
+
+1. Clone the repository:
+```bash
+git clone https://github.com/user/boilerplate-api-go.git
+cd boilerplate-api-go
+```
+
+2. Copy the environment file:
+```bash
+cp app.env.example app.env
+```
+
+3. Start the development environment:
+```bash
+# Using the helper script (recommended)
+./scripts/docker-dev.sh start
+
+# Or directly with docker compose
+docker compose up
+```
+
+4. Your application is now running at http://localhost:8080 with hot-reload enabled!
+
+#### Using the Development Helper Script
+
+The project includes a helper script that simplifies common development tasks:
 
 ```bash
-# Start development environment (PostgreSQL and Redis)
-./scripts/docker-compose.sh up
+# Start development environment
+./scripts/docker-dev.sh start
 
-# Stop containers
-./scripts/docker-compose.sh down
+# Start in background
+./scripts/docker-dev.sh start -d
 
-# View container status
-./scripts/docker-compose.sh ps
+# Restart all services
+./scripts/docker-dev.sh restart
 
-# View logs
-./scripts/docker-compose.sh logs
+# Stop all services
+./scripts/docker-dev.sh stop
+
+# Rebuild containers and start
+./scripts/docker-dev.sh rebuild
+
+# View logs (all services)
+./scripts/docker-dev.sh logs
+
+# View logs for a specific service
+./scripts/docker-dev.sh logs app
+./scripts/docker-dev.sh logs postgres
+
+# Run CLI commands
+./scripts/docker-dev.sh cli version
+./scripts/docker-dev.sh cli status
 ```
+
+#### Available Services
+
+- API: http://localhost:8080
+- PostgreSQL: localhost:5432
+- Redis: localhost:6379
+- PgAdmin: http://localhost:5050 (email: admin@admin.com, password: admin)
 
 ### Database Migrations
 

@@ -1,0 +1,28 @@
+# .air-cli.toml
+root = "."
+tmp_dir = "tmp"
+
+[build]
+cmd = "go build -o bin/cli ./cmd/cli"
+include_ext = ["go"]
+exclude_dir = ["assets", "tmp", "vendor", ".git", "node_modules", "bin", "coverage"]
+include_dir = ["cmd/cli", "internal/core/adapters/inbound/cli"]
+poll = true
+poll_interval = 1000
+delay = 1000
+stop_on_error = true
+send_interrupt = false
+kill_delay = 500
+
+[log]
+time = true
+log = "air-cli.log"
+
+[color]
+main = "cyan"
+watcher = "yellow"
+build = "green"
+runner = "magenta"
+
+[misc]
+clean_on_exit = true

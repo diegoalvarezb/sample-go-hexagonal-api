@@ -1,0 +1,41 @@
+FROM golang:1.24-alpine
+
+WORKDIR /app
+
+# Install necessary dependencies
+RUN apk add --no-cache git bash
+
+# Install Air for hot-reload
+RUN go install github.com/air-verse/air@latest
+
+# Copy go.mod and go.sum to take advantage of layer caching
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy Air configurations
+COPY .air-http.toml ./.air-http.toml
+COPY .air-cli.toml ./.air-cli.toml
+
+# Create necessary directories
+RUN mkdir -p /app/tmp /app/bin
+
+# Set environment variables for development
+ENV CGO_ENABLED=0
+ENV GO111MODULE=on
+ENV GOOS=linux
+
+# Copy source code
+COPY . .
+
+# Exposed port for the API
+EXPOSE 8080
+
+# Start both HTTP and CLI with hot-reload using inline shell script
+CMD ["bash", "-c", "\
+  echo 'Starting CLI hot-reload...' && \
+  air -c .air-cli.toml & \
+  CLI_PID=$! && \
+  echo 'Starting HTTP server hot-reload...' && \
+  trap 'kill $CLI_PID; exit' SIGINT SIGTERM && \
+  air -c .air-http.toml \
+"]

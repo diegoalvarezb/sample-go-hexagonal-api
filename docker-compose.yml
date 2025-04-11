@@ -59,22 +59,6 @@ services:
     networks:
       - boilerplate-api-network
 
-  # PgAdmin for database management
-  pgadmin:
-    image: dpage/pgadmin4
-    container_name: boilerplate_api_pgadmin
-    ports:
-      - "5050:80"
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com
-      PGADMIN_DEFAULT_PASSWORD: admin
-    volumes:
-      - pgadmin_data:/var/lib/pgadmin
-    depends_on:
-      - postgres
-    networks:
-      - boilerplate-api-network
-
 networks:
   boilerplate-api-network:
     driver: bridge
@@ -83,5 +67,4 @@ volumes:
   go_modules:
   postgres_data:
   redis_data:
-  pgadmin_data:
   tmp_data:

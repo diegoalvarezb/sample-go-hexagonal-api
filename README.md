@@ -200,7 +200,6 @@ docker stats
 - API: http://localhost:8080
 - PostgreSQL: localhost:5432
 - Redis: localhost:6379
-- PgAdmin: http://localhost:5050 (email: admin@admin.com, password: admin)
 
 ### Database Migrations
 

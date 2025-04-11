@@ -1,11 +1,11 @@
 # .air-http.toml
 root = "."
-tmp_dir = "tmp"
+tmp_dir = "/tmp"
 
 [build]
-cmd = "go build -o tmp/http ./cmd/http"
-bin = "tmp/http"
-full_bin = "./tmp/http"
+cmd = "go build -o /tmp/http ./cmd/http"
+bin = "/tmp/http"
+full_bin = "/tmp/http"
 include_ext = ["go", "tpl", "tmpl", "html"]
 exclude_dir = ["assets", "tmp", "vendor", ".git", "node_modules", "bin", "coverage"]
 include_dir = ["cmd/http", "internal"]

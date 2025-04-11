@@ -1,9 +1,9 @@
 # .air-cli.toml
 root = "."
-tmp_dir = "tmp"
+tmp_dir = "/tmp"
 
 [build]
-cmd = "go build -o tmp/cli ./cmd/cli"
+cmd = "go build -o /tmp/cli ./cmd/cli"
 full_bin = "echo 'CLI built successfully'"
 include_ext = ["go"]
 exclude_dir = ["assets", "tmp", "vendor", ".git", "node_modules", "bin", "coverage"]

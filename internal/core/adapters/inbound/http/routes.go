@@ -37,7 +37,7 @@ func SetupRoutes(cfg *RouterConfig) {
 	cfg.Router.Use(limiter)
 
 	// Health check
-	cfg.Router.GET("/health", func(c *gin.Context) {
+	cfg.Router.GET("/status", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
 			"status": "ok",
 			"time":   time.Now().Format(time.RFC3339),

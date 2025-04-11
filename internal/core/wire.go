@@ -7,7 +7,7 @@ package core
 import (
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/cli"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/http/handlers"
-	repositories "bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/outbound/db"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/outbound/db"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/ports/inbound"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/usecases"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/ports"
@@ -53,8 +53,8 @@ var infraestructureSet = wire.NewSet(
 
 // Repositories
 var repositorySet = wire.NewSet(
-	repositories.NewPostgresUserRepository,
-	wire.Bind(new(ports.UserRepository), new(*repositories.PostgresUserRepository)),
+	db.NewPostgresUserRepository,
+	wire.Bind(new(ports.UserRepository), new(*db.PostgresUserRepository)),
 )
 
 // Services

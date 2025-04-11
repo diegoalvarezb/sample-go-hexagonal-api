@@ -80,8 +80,8 @@ networks:
     driver: bridge
 
 volumes:
+  go_modules:
   postgres_data:
   redis_data:
-  go_modules:
-  tmp_data:
   pgadmin_data:
+  tmp_data:

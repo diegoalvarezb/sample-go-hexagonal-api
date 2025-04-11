@@ -10,6 +10,7 @@ import (
 // Config stores all configuration of the application
 type Config struct {
 	Application Application
+	Log         LogConfig
 	Server      HTTPServerConfig
 	Database    DatabaseConfig
 	Redis       RedisConfig
@@ -19,6 +20,13 @@ type Config struct {
 // Application stores the configuration for the application
 type Application struct {
 	Environment string `mapstructure:"APP_ENV"`
+}
+
+// LogConfig stores the configuration for the log
+type LogConfig struct {
+	Level  string        `mapstructure:"LOG_LEVEL"`
+	Path   string        `mapstructure:"LOG_PATH"`
+	MaxAge time.Duration `mapstructure:"LOG_MAX_AGE"`
 }
 
 // ServerConfig stores the configuration for the HTTP server
@@ -57,6 +65,11 @@ type QueueConfig struct {
 func setDefaultValues() {
 	// Application defaults
 	viper.SetDefault("ENVIRONMENT", "development")
+
+	// Log defaults
+	viper.SetDefault("LOG_LEVEL", "debug")
+	viper.SetDefault("LOG_PATH", "logs")
+	viper.SetDefault("LOG_MAX_AGE", 7*24*time.Hour)
 
 	// Server defaults
 	viper.SetDefault("SERVER_PORT", "8080")
@@ -98,6 +111,11 @@ func LoadConfig(path string) (*Config, error) {
 	config := &Config{
 		Application: Application{
 			Environment: viper.GetString("ENVIRONMENT"),
+		},
+		Log: LogConfig{
+			Level:  viper.GetString("LOG_LEVEL"),
+			Path:   viper.GetString("LOG_PATH"),
+			MaxAge: viper.GetDuration("LOG_MAX_AGE"),
 		},
 		Server: HTTPServerConfig{
 			Port:            viper.GetString("SERVER_PORT"),

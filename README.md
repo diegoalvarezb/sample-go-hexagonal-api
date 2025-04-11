@@ -17,31 +17,24 @@ This project is a boilerplate for a REST API implemented in Go, following the pr
 
 ```
 .
-├── cmd                  # Application entry points
-│   ├── http             # HTTP/REST API server
-│   └── cli              # Command-line interface
-├── internal             # Private application code
-│   └── core             # Application core
-│       ├── domain       # Domain layer (business rules)
-│       │   ├── entities # Domain entities
-│       │   ├── ports    # Domain ports (interfaces)
-│       │   └── services # Domain services
-│       ├── application  # Application layer (use cases)
-│       │   ├── dtos     # Data transfer objects
-│       │   ├── ports    # Application ports (interfaces)
-│       │   └── usecases # Use cases
-│       ├── adapters     # Adapters for external interfaces
-│       │   ├── inbound  # Inbound adapters (HTTP, CLI)
-│       │   └── outbound # Outbound adapters (DB, cache, etc.)
-│       └── infrastructure # Infrastructure layer
-│           ├── cache    # Cache implementation (Redis)
-│           ├── config   # Application configuration
-│           ├── database # Database connection
-│           ├── kernel   # System kernel (HTTP/CLI setup)
-│           └── logger   # Logging system
-├── migrations           # Database migrations
-├── scripts              # Utility scripts for development
-└── .air.toml            # Configuration for hot-reload
+├── cmd                      # Application entry points
+│   ├── http                 # HTTP/REST API server with main routing and middleware
+│   └── cli                  # Command-line interface for admin tasks and utilities
+├── internal                 # Private application code
+│   └── core                 # Application core following Clean Architecture
+│       ├── domain           # Business entities, value objects, and domain services
+│       │   └── ports        # Outbound domain ports
+│       ├── application      # Use cases and business logic
+│       │   └── ports        # Interface definitions
+│       │       ├── inbound  # Input ports (HTTP handlers, CLI commands)
+│       │       └── outbound # Output ports (repositories, external services)
+│       ├── adapters         # Implementation of ports
+│       │   ├── inbound      # HTTP handlers, CLI commands implementation
+│       │   └── outbound     # Database repositories, cache, external APIs
+│       └── infrastructure   # Technical concerns (DB, cache, logging, config)
+├── migrations               # Database schema migrations and seed data
+├── scripts                  # Build, deployment, and development automation
+└── .air.toml                # Hot-reload configuration for development
 ```
 
 ## Requirements
@@ -77,21 +70,6 @@ cp app.env.example app.env
 ```
 
 ## Development
-
-### Development Mode with Hot Reload
-
-To start the application in development mode with automatic reload:
-
-```bash
-# HTTP server only
-./scripts/dev.sh http
-
-# CLI only
-./scripts/dev.sh cli
-
-# Both components
-./scripts/dev.sh all
-```
 
 ### Building
 
@@ -140,8 +118,6 @@ The Docker development environment includes hot-reload for both components:
 - **HTTP Server**: Changes to HTTP server code will automatically rebuild and restart the server
 - **CLI Tool**: Changes to CLI code will automatically rebuild the CLI binary
 
-This means you can work on both the HTTP API and CLI simultaneously with code changes reflected immediately.
-
 #### Getting Started
 
 1. Clone the repository:
@@ -157,42 +133,66 @@ cp app.env.example app.env
 
 3. Start the development environment:
 ```bash
-# Using the helper script (recommended)
-./scripts/docker-dev.sh start
+# Start all services
+docker compose up
+
+# Start in background (detached mode)
+docker compose up -d
 ```
 
 4. Your application is now running at http://localhost:8080 with hot-reload enabled!
 
-#### Using the Development Helper Script
+#### Common Docker Commands for Development
 
-The project includes a helper script that simplifies common development tasks:
+Here are useful Docker Compose commands for development and maintenance:
 
 ```bash
-# Start development environment
-./scripts/docker-dev.sh start
+# Start all services
+docker compose up
 
-# Start in background
-./scripts/docker-dev.sh start -d
-
-# Restart all services
-./scripts/docker-dev.sh restart
+# Start in background (detached mode)
+docker compose up -d
 
 # Stop all services
-./scripts/docker-dev.sh stop
+docker compose down
+
+# Stop and remove volumes (clean everything)
+docker compose down -v
+
+# Restart services
+docker compose restart
 
 # Rebuild containers and start
-./scripts/docker-dev.sh rebuild
+docker compose up --build
 
-# View logs (all services)
-./scripts/docker-dev.sh logs
+# View logs from all services
+docker compose logs -f
 
-# View logs for a specific service
-./scripts/docker-dev.sh logs app
-./scripts/docker-dev.sh logs postgres
+# View logs of a specific service
+docker compose logs -f app
+docker compose logs -f postgres
 
-# Run CLI commands
-./scripts/docker-dev.sh cli version
-./scripts/docker-dev.sh cli status
+# Run a one-off command in the app container
+docker compose exec app /bin/sh
+
+# Run the CLI inside the container
+docker compose exec app /app/bin/cli version
+docker compose exec app /app/bin/cli status
+
+# Check status of services
+docker compose ps
+
+# Scale a specific service (if needed)
+docker compose up -d --scale service_name=3
+
+# Inspect network connections
+docker network inspect boilerplate-api-network
+
+# Check Docker resource usage
+docker system df
+
+# Check resource usage
+docker stats
 ```
 
 #### Available Services

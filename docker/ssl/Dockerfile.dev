@@ -1,0 +1,11 @@
+FROM alpine:3.19
+
+# Install required tools
+RUN apk add --no-cache openssl
+
+# Copy certificate generation script
+COPY generate-certs.sh /generate-certs.sh
+RUN chmod +x /generate-certs.sh
+
+# Container entrypoint
+ENTRYPOINT ["/generate-certs.sh"]

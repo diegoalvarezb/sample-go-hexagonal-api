@@ -10,7 +10,7 @@ import (
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/outbound/db"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/ports/inbound"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/usecases"
-	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/ports"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/ports/outbound"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/cache"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/config"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/database"
@@ -29,7 +29,7 @@ type Container struct {
 	Redis  *redis.Client
 
 	// Repositories
-	UserRepository ports.UserRepository
+	UserRepository outbound.UserRepository
 
 	// Services
 	UserService inbound.UserService
@@ -54,7 +54,7 @@ var infraestructureSet = wire.NewSet(
 // Repositories
 var repositorySet = wire.NewSet(
 	db.NewPostgresUserRepository,
-	wire.Bind(new(ports.UserRepository), new(*db.PostgresUserRepository)),
+	wire.Bind(new(outbound.UserRepository), new(*db.PostgresUserRepository)),
 )
 
 // Services

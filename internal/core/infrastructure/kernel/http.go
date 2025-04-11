@@ -8,10 +8,13 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core"
 	coreHttp "bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/http"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/adapters/inbound/http/middleware"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/infrastructure/config"
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
@@ -74,12 +77,34 @@ func (s *HttpServer) Shutdown(ctx context.Context) error {
 }
 
 func (s *HttpServer) SetupRoutes() {
-	routerConfig := &coreHttp.RouterConfig{
-		Router:      s.router,
-		UserHandler: s.container.UserHandler,
-	}
+	// Middleware global para logging
+	s.router.Use(gin.Logger())
+	s.router.Use(gin.Recovery())
 
-	coreHttp.SetupRoutes(routerConfig)
+	// Configuración de CORS
+	s.router.Use(cors.New(cors.Config{
+		AllowOrigins:     []string{"*"},
+		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Content-Length", "Accept-Encoding", "X-CSRF-Token", "Authorization"},
+		ExposeHeaders:    []string{"Content-Length"},
+		AllowCredentials: true,
+		MaxAge:           12 * time.Hour,
+	}))
+
+	// Middleware para limitar peticiones por IP
+	limiter := middleware.TokenBucketRateLimiter(10, 20)
+	s.router.Use(limiter)
+
+	// Health check
+	s.router.GET("/status", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{
+			"status": "ok",
+			"time":   time.Now().Format(time.RFC3339),
+		})
+	})
+
+	// Configure bounded context routes
+	coreHttp.SetupRoutes(s.router, s.container.UserHandler)
 }
 
 // Run starts the server and handles graceful termination

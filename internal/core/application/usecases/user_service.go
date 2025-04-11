@@ -6,17 +6,17 @@ import (
 
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/application/dtos"
 	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/entities"
-	repositories "bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/ports"
+	"bitbucket.org/diegoalvarezb/boilerplate-api-go/internal/core/domain/ports/outbound"
 	"github.com/google/uuid"
 )
 
 // UserService implements the user application service
 type UserService struct {
-	userRepo repositories.UserRepository
+	userRepo outbound.UserRepository
 }
 
 // NewUserService creates a new user service
-func NewUserService(userRepo repositories.UserRepository) *UserService {
+func NewUserService(userRepo outbound.UserRepository) *UserService {
 	return &UserService{
 		userRepo: userRepo,
 	}

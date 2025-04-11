@@ -13,33 +13,11 @@ This project is a boilerplate for a REST API implemented in Go, following the pr
 - **Dependency Injection**: Dependency management and organization
 - **Traceability**: Structured logging and error handling
 
-## Project Structure
+## Getting Started
 
-```
-.
-├── cmd                      # Application entry points
-│   ├── http                 # HTTP/REST API server with main routing and middleware
-│   └── cli                  # Command-line interface for admin tasks and utilities
-├── internal                 # Private application code
-│   └── core                 # Application core following Clean Architecture
-│       ├── domain           # Business entities, value objects, and domain services
-│       │   └── ports        # Outbound domain ports
-│       ├── application      # Use cases and business logic
-│       │   └── ports        # Interface definitions
-│       │       ├── inbound  # Input ports (HTTP handlers, CLI commands)
-│       │       └── outbound # Output ports (repositories, external services)
-│       ├── adapters         # Implementation of ports
-│       │   ├── inbound      # HTTP handlers, CLI commands implementation
-│       │   └── outbound     # Database repositories, cache, external APIs
-│       └── infrastructure   # Technical concerns (DB, cache, logging, config)
-├── migrations               # Database schema migrations and seed data
-├── scripts                  # Build, deployment, and development automation
-└── .air.toml                # Hot-reload configuration for development
-```
+### Requirements
 
-## Requirements
-
-- Go 1.20 or higher
+- Go 1.21 or higher
 - PostgreSQL
 - Redis
 - Development tools (optional):
@@ -48,12 +26,12 @@ This project is a boilerplate for a REST API implemented in Go, following the pr
   - [Wire](https://github.com/google/wire) (for dependency injection)
   - [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/) (for containerization)
 
-## Installation
+### Installation
 
 1. Clone the repository:
 
 ```bash
-git clone https://bitbucket.org/diegoalvarezb/boilerplate-api-go.git
+git clone https://github.com/username/boilerplate-api-go.git
 cd boilerplate-api-go
 ```
 
@@ -63,94 +41,68 @@ cd boilerplate-api-go
 go mod download
 ```
 
-3. Copy the `app.env.example` file to `app.env` and configure environment variables:
+3. Copy the environment file:
 
 ```bash
 cp app.env.example app.env
 ```
 
-## Development
-
-### Building
-
-To build the application:
-
-```bash
-./scripts/build.sh
-```
-
-This will generate binaries in the `bin/` directory:
-- `bin/http`: HTTP/API server
-- `bin/cli`: Command-line interface
-
-### Testing
-
-To run tests:
-
-```bash
-# Run all tests
-./scripts/test.sh
-
-# Run tests for a specific package
-./scripts/test.sh ./internal/core/domain/...
-```
-
-This script:
-- Runs tests with race condition detection
-- Generates a coverage report
-- Runs golangci-lint for static analysis
-
 ### Development Environment with Docker
 
-This project uses Docker and Air for a smooth development experience with hot-reload capabilities. Any code changes you make will automatically rebuild and restart the application.
+This project uses Docker and Air for a smooth development experience with hot-reload capabilities.
 
 #### Prerequisites
 
 - [Docker](https://www.docker.com/products/docker-desktop/) and Docker Compose
 - Docker Desktop must be running
 
-> **Note on Go versions**: This project requires Go 1.21 or higher. The Docker configuration uses Go 1.24, which is specified in the Dockerfile. If you're developing locally without Docker, make sure your Go version is compatible with what's specified in go.mod.
+> **Note**: This project requires Go 1.21 or higher. The Docker configuration uses Go 1.24. If you're developing locally without Docker, make sure your Go version is compatible.
 
-#### Hot-Reload Features
+#### Starting the Development Environment
 
-The Docker development environment includes hot-reload for both components:
-
-- **HTTP Server**: Changes to HTTP server code will automatically rebuild and restart the server
-- **CLI Tool**: Changes to CLI code will automatically rebuild the CLI binary
-
-#### Getting Started
-
-1. Clone the repository:
+1. Start all services:
 ```bash
-git clone https://bitbucket.org/diegoalvarezb/boilerplate-api-go.git
-cd boilerplate-api-go
-```
-
-2. Copy the environment file:
-```bash
-cp app.env.example app.env
-```
-
-3. Start the development environment:
-```bash
-# Start all services
-docker compose up
-
-# Start in background (detached mode)
 docker compose up -d
 ```
 
-4. Your application is now running at http://localhost:8080 with hot-reload enabled!
+2. Your application is now running with hot-reload enabled
 
-#### Common Docker Commands for Development
+#### Available Services
 
-Here are useful Docker Compose commands for development and maintenance:
+- API:
+  - HTTP: http://boilerplate-api-go.test:8080
+  - HTTPS: https://boilerplate-api-go.test:8443
+- PostgreSQL: localhost:5432
+- Redis: localhost:6379
+
+#### HTTPS Support
+
+The boilerplate includes support for both HTTP and HTTPS:
+
+- **HTTP Access**: The API is accessible via HTTP on port 8080 (recommended for development)
+- **HTTPS Access**: The API is also accessible via HTTPS on port 8443 (for testing HTTPS features)
+- **No Automatic Redirects**: Both HTTP and HTTPS endpoints work independently
+- **Custom Domain**: You can access the API using the domain `boilerplate-api-go.test` (requires adding to your hosts file)
+
+For local development, using HTTP (port 8080) is simpler as it avoids browser security warnings related to self-signed certificates.
+
+> **Note**: For production, replace the self-signed certificates with valid SSL certificates from a trusted Certificate Authority.
+
+#### Nginx Configuration
+
+The application uses Nginx as a reverse proxy with the following features:
+
+- **Reverse Proxy**: Routes requests to the Go application
+- **Dual Protocol Support**: Both HTTP and HTTPS available
+- **Development Optimized**: Cache disabled for easier debugging
+- **Health Check Endpoint**: Available at `/health` for monitoring
+
+To modify the Nginx configuration, edit `docker/nginx/nginx.conf` and restart the containers.
+
+#### Common Docker Commands
 
 ```bash
-# Start all services
-docker compose up
-
-# Start in background (detached mode)
+# Start in background mode
 docker compose up -d
 
 # Stop all services
@@ -159,11 +111,8 @@ docker compose down
 # Stop and remove volumes (clean everything)
 docker compose down -v
 
-# Restart services
-docker compose restart
-
-# Rebuild containers and start
-docker compose up --build
+# Rebuild and start containers
+docker compose up --build -d
 
 # View logs from all services
 docker compose logs -f
@@ -172,97 +121,89 @@ docker compose logs -f
 docker compose logs -f app
 docker compose logs -f postgres
 
-# Run a one-off command in the app container
+# Run a shell in the container
 docker compose exec app /bin/sh
 
 # Run the CLI inside the container
 docker compose exec app /app/bin/cli version
-docker compose exec app /app/bin/cli status
 
 # Check status of services
 docker compose ps
 
-# Scale a specific service (if needed)
-docker compose up -d --scale service_name=3
-
 # Inspect network connections
 docker network inspect boilerplate-api-network
 
-# Check Docker resource usage
+# Clean up Docker resources
+docker system prune -a
+
+# Clean up unused images
+docker image prune -a
+
+# Clean up build cache
+docker builder prune -f
+
+# View Docker disk usage
 docker system df
 
-# Check resource usage
+# Monitor resource usage
 docker stats
 ```
 
-#### Available Services
+### Building
 
-- API: http://localhost:8080
-- PostgreSQL: localhost:5432
-- Redis: localhost:6379
-
-### Database Migrations
-
-To manage database migrations:
+To build the application manually:
 
 ```bash
-# Create a new migration
-./scripts/migrations.sh create migration_name
-
-# Apply all pending migrations
-./scripts/migrations.sh up
-
-# Revert the last migration
-./scripts/migrations.sh down
-
-# Check migrations status
-./scripts/migrations.sh status
+./scripts/build.sh
 ```
 
-## Running
-
-### HTTP Server
-
-To start the HTTP server:
-
-```bash
-# Using go run
-go run cmd/http/main.go
-
-# Using the compiled binary
-./bin/http
-```
-
-### CLI
-
-The CLI provides commands to interact with the application:
-
-```bash
-# View version
-./bin/cli version
-
-# Check services status (DB, Redis, logs)
-./bin/cli status
-```
+This generates binaries in the `bin/` directory:
+- `bin/http`: HTTP/API server
+- `bin/cli`: Command-line interface
 
 ## Architecture
 
-The project follows the principles of Clean Architecture and Domain-Driven Design:
+The project follows Clean Architecture and Domain-Driven Design principles:
 
-1. **Domain Layer**: Contains business entities and domain rules.
-2. **Application Layer**: Implements application use cases.
-3. **Adapters Layer**: Converts data between the application layer and external services.
-4. **Infrastructure Layer**: Provides concrete implementations and configuration.
+1. **Domain Layer**: Business entities and domain rules
+2. **Application Layer**: Use cases and application logic
+3. **Adapters Layer**: Interface adapters
+4. **Infrastructure Layer**: Frameworks and tools
+
+### Project Structure
+
+```
+.
+├── cmd                        # Application entry points
+│   ├── http                   # HTTP/REST API server
+│   └── cli                    # Command-line interface
+├── internal                   # Private application code
+│   └── core                   # Application main Bounded Context
+│       ├── domain             # Business entities and rules
+│       │   └── ports          # Outbound domain ports
+│       │       └── outbound   # Output ports (repositories)
+│       ├── application        # Use cases and ports
+│       │   └── ports          # Interface definitions
+│       │       ├── inbound    # Input ports (HTTP handlers, CLI commands)
+│       │       └── outbound   # Output ports (external services, application services)
+│       ├── adapters           # Interface adapters
+│       │   ├── inbound        # HTTP handlers, CLI commands implementation
+│       │   └── outbound       # Database repositories, cache, external APIs
+│       └── infrastructure     # External interfaces
+├── migrations                 # Database migrations
+├── scripts                    # Automation scripts
+└── docker                     # Docker configuration
+```
 
 ### Dependency Injection
 
-The project uses [Wire](https://github.com/google/wire) for dependency injection. To regenerate Wire files after changes:
+This project uses [Wire](https://github.com/google/wire) for dependency injection:
 
 ```bash
 cd internal/core && go run github.com/google/wire/cmd/wire
 ```
 
-## Adding New Features
+## Development Guide
 
 ### Adding a New CLI Command
 
@@ -284,6 +225,20 @@ cd internal/core && go run github.com/google/wire/cmd/wire
 3. Implement the repository in `internal/core/adapters/outbound/db/`
 4. Create DTOs in `internal/core/application/dtos/`
 5. Implement use cases in `internal/core/application/usecases/`
+
+## Future Enhancements
+
+### Production Configuration
+- Implement production-specific configurations and optimizations
+- Enhance security for production deployments
+- Configure valid SSL certificates for production environments
+- Set up backup and recovery strategies
+
+### Database Model Relationships
+- Add support for One-to-Many and Many-to-Many entity relationships
+- Implement complex queries with joins
+- Optimize query performance and index structures
+- Add soft delete functionality for main entities
 
 ## License
 

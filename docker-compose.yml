@@ -21,6 +21,16 @@ services:
     restart: unless-stopped
     tty: true
 
+  # SSL Certificates Generator
+  ssl-gen:
+    build:
+      context: ./docker/ssl
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ssl_certs:/etc/nginx/ssl
+    networks:
+      - boilerplate-api-network
+
   # Nginx as reverse proxy
   nginx:
     image: nginx:1.25-alpine
@@ -30,14 +40,16 @@ services:
       - "8443:443"
     volumes:
       - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ssl_certs:/etc/nginx/ssl:ro
     depends_on:
       - app
+      - ssl-gen
     networks:
       - boilerplate-api-network
     extra_hosts:
       - "boilerplate-api-go.test:127.0.0.1"
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://boilerplate-api-go.test/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://boilerplate-api-go.test:8080/health"]
       interval: 10s
       timeout: 5s
       retries: 3
@@ -88,3 +100,4 @@ volumes:
   postgres_data:
   redis_data:
   tmp_data:
+  ssl_certs:
